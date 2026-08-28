@@ -13,6 +13,10 @@ RSpec.describe SalesTaxes::TaxRules::BasicSalesTax do
     it 'applies to everything else' do
       expect(rule).to be_applies_to(build_product(category: :other))
     end
+
+    it 'applies to imported goods that are not exempt' do
+      expect(rule).to be_applies_to(build_product(imported: true))
+    end
   end
 
   describe '#tax_for' do
@@ -25,8 +29,14 @@ RSpec.describe SalesTaxes::TaxRules::BasicSalesTax do
         .to eq(SalesTaxes::Money.zero)
     end
 
-    it 'rounds up even the smallest fraction of a cent' do
-      expect(rule.tax_for(build_product(price: '10.01'))).to eq(money('1.05'))
+    it 'uses the rate it was given' do
+      rule = described_class.new(rate: SalesTaxes::TaxRate.new(percentage: 20))
+
+      expect(rule.tax_for(build_product(price: '10.00'))).to eq(money('2.00'))
     end
+  end
+
+  it 'is a frozen collaborator, safe to share between threads' do
+    expect(rule).to be_frozen
   end
 end

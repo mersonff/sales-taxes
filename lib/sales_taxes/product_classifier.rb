@@ -8,25 +8,28 @@ module SalesTaxes
   # read this metadata from a product catalogue instead of guessing it.
   class ProductClassifier
     KEYWORDS = {
-      book: %w[book books],
+      book: %w[book books].freeze,
       food: %w[
         bread cake candy cheese chocolate chocolates coffee cookie cookies
         food fruit milk rice snack snacks sweets tea
-      ],
+      ].freeze,
       medical: %w[
         aspirin bandage medicine ointment paracetamol pill pills prescription
         syrup vitamin vitamins
-      ]
+      ].freeze
     }.freeze
 
     IMPORTED_KEYWORD = 'imported'
-    DEFAULT_CATEGORY = :other
+
+    def initialize
+      freeze
+    end
 
     # @return [Symbol] one of Product::CATEGORIES
     def category_for(name)
       words = words_in(name)
       category, = KEYWORDS.find { |_category, keywords| words.intersect?(keywords) }
-      category || DEFAULT_CATEGORY
+      category || Product::DEFAULT_CATEGORY
     end
 
     def imported?(name)
