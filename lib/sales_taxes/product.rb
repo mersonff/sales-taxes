@@ -5,10 +5,11 @@ module SalesTaxes
   # (taxes excluded), its tax category and whether it was imported.
   class Product
     CATEGORIES = %i[book food medical other].freeze
+    DEFAULT_CATEGORY = :other
 
     attr_reader :name, :price, :category
 
-    def initialize(name:, price:, category: :other, imported: false)
+    def initialize(name:, price:, category: DEFAULT_CATEGORY, imported: false)
       raise ArgumentError, "unknown category: #{category.inspect}" unless CATEGORIES.include?(category)
 
       @name = name

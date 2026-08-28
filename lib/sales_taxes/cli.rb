@@ -17,6 +17,7 @@ module SalesTaxes
       @parser = parser
       @pricer = pricer
       @formatter = formatter
+      freeze
     end
 
     # @param argv [Array<String>] paths of the baskets to price
