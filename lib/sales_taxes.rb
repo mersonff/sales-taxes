@@ -6,6 +6,11 @@ module SalesTaxes
 end
 
 require_relative 'sales_taxes/money'
+require_relative 'sales_taxes/nearest_increment_rounding'
 require_relative 'sales_taxes/product'
 require_relative 'sales_taxes/product_classifier'
 require_relative 'sales_taxes/line_item'
+require_relative 'sales_taxes/tax_rules/tax_rule'
+require_relative 'sales_taxes/tax_rules/basic_sales_tax'
+require_relative 'sales_taxes/tax_rules/import_duty'
+require_relative 'sales_taxes/tax_calculator'
