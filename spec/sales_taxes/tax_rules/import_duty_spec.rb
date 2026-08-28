@@ -27,5 +27,15 @@ RSpec.describe SalesTaxes::TaxRules::ImportDuty do
     it 'charges nothing on domestic products' do
       expect(rule.tax_for(build_product(price: '18.99'))).to eq(SalesTaxes::Money.zero)
     end
+
+    it 'uses the rate it was given' do
+      rule = described_class.new(rate: SalesTaxes::TaxRate.new(percentage: 20))
+
+      expect(rule.tax_for(build_product(price: '10.00', imported: true))).to eq(money('2.00'))
+    end
+  end
+
+  it 'is a frozen collaborator, safe to share between threads' do
+    expect(rule).to be_frozen
   end
 end
