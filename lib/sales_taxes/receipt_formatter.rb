@@ -6,6 +6,10 @@ module SalesTaxes
     SALES_TAXES_LABEL = 'Sales Taxes'
     TOTAL_LABEL = 'Total'
 
+    def initialize
+      freeze
+    end
+
     # @return [String] the receipt, one line per item followed by the totals
     def render(receipt)
       rows = receipt.lines.map { |line| "#{line.quantity} #{line.description}: #{line.total}" }
