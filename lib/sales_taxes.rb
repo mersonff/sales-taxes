@@ -6,3 +6,6 @@ module SalesTaxes
 end
 
 require_relative 'sales_taxes/money'
+require_relative 'sales_taxes/product'
+require_relative 'sales_taxes/product_classifier'
+require_relative 'sales_taxes/line_item'
