@@ -1,5 +1,7 @@
 # Sales Taxes
 
+[![CI](https://github.com/mersonff/sales-taxes/actions/workflows/ci.yml/badge.svg)](https://github.com/mersonff/sales-taxes/actions/workflows/ci.yml)
+
 Prints the receipt of a shopping basket: every item with its price including
 taxes, the total amount of sales taxes and the total cost of the basket.
 
@@ -65,7 +67,8 @@ bundle exec rspec     # or: bundle exec rake
 The suite runs the three sample baskets end to end (`spec/acceptance`) and every
 class in isolation. SimpleCov enforces **100% line and branch coverage**, so the
 suite fails if any code goes untested, and writes a report to
-`coverage/index.html`.
+`coverage/index.html`. The same suite runs on GitHub Actions for every push to
+`main` and `develop`.
 
 ## How the code is organised
 
