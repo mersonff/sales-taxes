@@ -1,0 +1,8 @@
+# frozen_string_literal: true
+
+# Sales tax calculation for shopping baskets.
+module SalesTaxes
+  VERSION = '1.0.0'
+end
+
+require_relative 'sales_taxes/money'
